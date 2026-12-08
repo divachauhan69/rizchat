@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="dark" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111315" />
+    <title>RizChat</title>
+    <!-- Prevent flash of wrong theme before first paint -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("rizchat-theme");
+          var choice = saved === "light" || saved === "dark" || saved === "system" ? saved : "dark";
+          var resolved =
+            choice === "system"
+              ? window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light"
+              : choice;
+          document.documentElement.setAttribute("data-theme", resolved);
+          document.documentElement.classList.toggle("dark", resolved === "dark");
+          document.documentElement.style.colorScheme = resolved;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", resolved === "dark" ? "#111315" : "#EFF6E0");
+          if (localStorage.getItem("rizchat-reduce-motion") === "true") {
+            document.documentElement.setAttribute("data-reduce-motion", "true");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-light-surface dark:bg-dark-surface font-body text-light-on-surface dark:text-dark-on-surface theme-fade">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

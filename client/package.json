@@ -1,0 +1,9 @@
+{
+  "name": "@rizchat/client",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": { "dev": "vite", "build": "tsc -b && vite build", "build:vercel": "npm --prefix .. run build:shared && npm --prefix .. run build:calling-shared && tsc -b && vite build", "typecheck": "tsc --noEmit", "lint": "tsc --noEmit", "test": "vitest run" },
+  "dependencies": { "@rizchat-calling/client": "*", "@rizchat/shared": "*", "@vitejs/plugin-react": "^4.3.4", "axios": "^1.7.9", "date-fns": "^4.1.0", "lucide-react": "^0.468.0", "motion": "^11.15.0", "react": "^18.3.1", "react-dom": "^18.3.1", "react-hot-toast": "^2.4.1", "react-router-dom": "^7.1.1", "socket.io-client": "^4.8.1", "zustand": "^5.0.3" },
+  "devDependencies": { "@types/react": "^18.3.18", "@types/react-dom": "^18.3.5", "autoprefixer": "^10.4.20", "postcss": "^8.4.49", "tailwindcss": "^3.4.17", "typescript": "^5.7.2", "vite": "^6.0.5", "vitest": "^2.1.8" }
+}

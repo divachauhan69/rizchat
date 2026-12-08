@@ -1,0 +1,9 @@
+# Known Limitations & Honest Boundaries
+
+1. **Small Mesh Rooms Only**: Group calls are peer-to-peer mesh and capped at four total participants, caller included. Mesh requires each participant to send media to every other participant (quadratic connection/resource growth); this cap is an MVP safeguard, not a production scalability claim. Larger rooms need an SFU and load/capacity testing.
+2. **Call-Scoped Chat**: In-call chat is saved only with the group call record, capped to the latest 100 messages, and available only through the authorized live call flow. It is not normal group-conversation history. No host/moderator controls exist.
+3. **Symmetric NAT / Firewall Environments Require TURN**: Without configuring `TURN_URLS` + `TURN_SHARED_SECRET` (or static TURN credentials), peers strictly behind symmetric NATs may fail ICE negotiation using public STUN alone.
+4. **Browser Reload Mid-Call**: Reloading the active browser tab clears client-side `RTCPeerConnection` objects and local `MediaStream` tracks. One-to-one calls use the backend reconnect grace period; group calls rely on socket disconnect handling and require participants to rejoin after media state is lost.
+5. **In-Memory Presence & Rate Limiters**: Multi-instance horizontal scaling requires backing `userSockets` and `SocketRateLimiter` with Redis (`@socket.io/redis-adapter`).
+6. **WebRTC Transport Encryption vs. Application-Level E2EE**: Browser WebRTC enforces DTLS-SRTP media encryption in transit, while signalling traverses the TLS Socket.IO server. Application-level out-of-band SAS key verification or Encoded Transform frame encryption is `NOT_IMPLEMENTED`.
+7. **Hardware Verification**: Automated Playwright suites run with Chromium synthetic camera/microphone streams (`--use-fake-device-for-media-stream`); real hardware camera switching and cellular->Wi-Fi handoff should be tested on target physical devices before production rollout.

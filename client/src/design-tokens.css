@@ -1,0 +1,132 @@
+:root {
+  /* GlassChat Design System Tokens (4pt spacing + compact half-steps, radii, spring motion) */
+  --gc-space-0-5: 2px;
+  --gc-space-1: 4px;
+  --gc-space-1-5: 6px;
+  --gc-space-2: 8px;
+  --gc-space-2-5: 10px;
+  --gc-space-3: 12px;
+  --gc-space-3-5: 14px;
+  --gc-space-4: 16px;
+  --gc-space-5: 20px;
+  --gc-space-6: 24px;
+  --gc-space-8: 32px;
+  --gc-space-10: 40px;
+  --gc-space-12: 48px;
+
+  --gc-radius-input: 10px;
+  --gc-radius-bubble: 18px;
+  --gc-radius-window: 24px;
+  --gc-radius-pill: 9999px;
+
+  --gc-ease-snappy: cubic-bezier(0.32, 0.72, 0, 1);
+  --gc-ease-gentle: cubic-bezier(0.22, 1, 0.36, 1);
+  --gc-duration-snappy: 180ms;
+  --gc-duration-default: 280ms;
+  --gc-duration-gentle: 350ms;
+  --gc-duration-theme: 300ms;
+
+  --gc-online: #30d158;
+  --gc-danger: #ff453a;
+  --gc-warning: #ff9f0a;
+}
+
+:root[data-theme="dark"],
+:root {
+  color-scheme: dark;
+  --gc-accent: #8ab4f8;
+  --gc-on-accent: #111315;
+  --gc-bg-mesh: #111315;
+
+  --glass-window: #191b1e;
+  --glass-sidebar: #17191c;
+  --glass-conversation: #111315;
+  --glass-info: #17191c;
+  --glass-card: #1e2023;
+  --glass-input: #111315;
+  --surface-modal: #1e2023;
+  --surface-card: #1e2023;
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-border-strong: rgba(255, 255, 255, 0.16);
+  --glass-highlight: none;
+  --row-selected: #292d32;
+  --row-hover: #202327;
+  --bubble-received: #25282c;
+  --bubble-sent: #25364a;
+  --bubble-sent-border: rgba(138, 180, 248, 0.2);
+  --window-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+  --card-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+  --avatar-ring: rgba(138, 180, 248, 0.3);
+  --scrim: rgba(0, 0, 0, 0.6);
+
+  --ghost-surface: #25282c;
+  --ghost-surface-hover: #30343a;
+  --ghost-border: rgba(255, 255, 255, 0.14);
+  --ghost-text: #f2f4f8;
+  --ghost-muted: #b0b6bf;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --gc-accent: #124559;
+  --gc-on-accent: #eff6e0;
+  --gc-bg-mesh: radial-gradient(circle at 14% 16%, rgba(174, 195, 176, 0.65) 0%, transparent 46%),
+    radial-gradient(circle at 86% 20%, rgba(89, 131, 146, 0.34) 0%, transparent 45%),
+    radial-gradient(circle at 66% 88%, rgba(18, 69, 89, 0.18) 0%, transparent 48%),
+    linear-gradient(145deg, #eff6e0 0%, #e4efd4 54%, #d6e4cf 100%);
+
+  --glass-window: rgba(239, 246, 224, 0.88);
+  --glass-sidebar: rgba(174, 195, 176, 0.35);
+  --glass-conversation: rgba(239, 246, 224, 0.82);
+  --glass-info: rgba(89, 131, 146, 0.12);
+  --glass-card: rgba(239, 246, 224, 0.9);
+  --glass-input: rgba(239, 246, 224, 0.72);
+  --surface-modal: #eff6e0;
+  --surface-card: rgba(174, 195, 176, 0.42);
+  --glass-border: rgba(1, 22, 30, 0.1);
+  --glass-border-strong: rgba(1, 22, 30, 0.2);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  --row-selected: rgba(174, 195, 176, 0.55);
+  --row-hover: rgba(1, 22, 30, 0.05);
+  --bubble-received: #aec3b0;
+  --bubble-sent: #124559;
+  --bubble-sent-border: rgba(18, 69, 89, 0.2);
+  --window-shadow: 0 24px 64px rgba(1, 22, 30, 0.14), 0 6px 20px rgba(18, 69, 89, 0.08);
+  --card-shadow: 0 8px 24px rgba(1, 22, 30, 0.08);
+  --avatar-ring: rgba(18, 69, 89, 0.25);
+  --scrim: rgba(1, 22, 30, 0.38);
+
+  --ghost-surface: rgba(18, 69, 89, 0.12);
+  --ghost-surface-hover: rgba(18, 69, 89, 0.2);
+  --ghost-border: rgba(18, 69, 89, 0.28);
+  --ghost-text: #01161e;
+  --ghost-muted: #284b59;
+}
+
+@media (prefers-contrast: more) {
+  :root[data-theme="dark"] {
+    --glass-border: rgba(255, 255, 255, 0.45);
+    --glass-border-strong: rgba(255, 255, 255, 0.68);
+  }
+  :root[data-theme="light"] {
+    --glass-border: #01161e;
+    --glass-border-strong: #01161e;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-theme="dark"] {
+    --glass-window: #191b1e;
+    --glass-sidebar: #17191c;
+    --glass-conversation: #111315;
+    --glass-info: #17191c;
+    --glass-card: #1e2023;
+  }
+  :root[data-theme="light"] {
+    --glass-window: #eff6e0;
+    --glass-sidebar: #aec3b0;
+    --glass-conversation: #eff6e0;
+    --glass-info: #d8e5d6;
+    --glass-card: #eff6e0;
+  }
+}

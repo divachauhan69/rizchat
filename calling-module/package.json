@@ -1,0 +1,32 @@
+{
+  "name": "rizchat-calling-module",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "npm --workspace @rizchat-calling/server run dev",
+    "dev:client": "npm --workspace @rizchat-calling/client run dev",
+    "build": "npm run build:shared && npm run build:server && npm run build:client",
+    "build:shared": "npm --workspace @rizchat-calling/shared run build",
+    "build:server": "npm --workspace @rizchat-calling/server run build",
+    "build:client": "npm --workspace @rizchat-calling/client run build",
+    "typecheck": "npm run build:shared && npm run typecheck:shared && npm run typecheck:server && npm run typecheck:client",
+    "typecheck:shared": "npm --workspace @rizchat-calling/shared run typecheck",
+    "typecheck:server": "npm --workspace @rizchat-calling/server run typecheck",
+    "typecheck:client": "npm --workspace @rizchat-calling/client run typecheck",
+    "test": "npm run test:shared && npm run test:server && npm run test:client",
+    "test:shared": "npm --workspace @rizchat-calling/shared run test",
+    "test:server": "npm --workspace @rizchat-calling/server run test",
+    "test:client": "npm --workspace @rizchat-calling/client run test",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "concurrently": "^9.1.2"
+  }
+}

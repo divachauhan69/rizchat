@@ -1,0 +1,1780 @@
+.glass-panel {
+  background: var(--glass-card, rgba(28, 32, 66, 0.85));
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.12));
+  box-shadow: var(--card-shadow, 0 10px 30px rgba(4, 6, 20, 0.28));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.glass-pill {
+  background: var(--glass-input, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.12));
+}
+
+.call-overlay {
+  --call-foreground: var(--ghost-text, #f2f4f8);
+  --call-secondary: var(--ghost-muted, #b0b6bf);
+  --call-muted: var(--ghost-muted, #b0b6bf);
+  --call-accent: var(--gc-accent, #8ab4f8);
+  --call-stage: var(--glass-conversation, #111315);
+  --call-control-hover: var(--row-hover, rgba(255, 255, 255, 0.06));
+  --call-control-active: var(--row-selected, rgba(255, 255, 255, 0.12));
+  --call-danger: var(--gc-danger, #ff453a);
+  --call-positive: var(--gc-online, #30d158);
+  --call-warning: var(--gc-warning, #ff9f0a);
+  color: var(--call-foreground);
+  background: var(--gc-bg-mesh, #111315);
+}
+
+.call-backdrop {
+  background: var(--scrim, rgba(9, 11, 26, 0.65));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.call-panel {
+  border-radius: var(--gc-radius-window, 24px);
+}
+
+.call-stage {
+  background: var(--call-stage);
+  border-color: var(--glass-border-strong, rgba(255, 255, 255, 0.22));
+}
+
+.call-text-primary {
+  color: var(--call-foreground);
+}
+
+.call-text-secondary {
+  color: var(--call-secondary);
+}
+
+.call-text-muted {
+  color: var(--call-muted);
+}
+
+.call-text-accent {
+  color: var(--call-accent);
+}
+
+.call-control {
+  color: var(--call-foreground);
+  background: var(--glass-input, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.12));
+  transition: background-color 180ms ease, transform 180ms ease, border-color 180ms ease;
+}
+
+.call-control:hover {
+  background: var(--call-control-hover);
+}
+
+.call-control:focus-visible,
+.call-secondary-control:focus-visible,
+.call-danger-button:focus-visible,
+.call-accept-button:focus-visible {
+  outline: 2px solid var(--call-accent);
+  outline-offset: 3px;
+}
+
+.call-control--muted {
+  color: var(--call-danger);
+  background: color-mix(in srgb, var(--call-danger) 16%, transparent);
+  border-color: color-mix(in srgb, var(--call-danger) 34%, transparent);
+}
+
+.call-pill-danger {
+  color: var(--call-danger);
+  background: color-mix(in srgb, var(--call-danger) 14%, transparent);
+}
+
+.call-select {
+  color-scheme: inherit;
+  color: var(--call-foreground);
+  background: var(--glass-input, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.12));
+}
+
+.call-select option {
+  color: var(--call-foreground);
+  background: var(--surface-modal, #1e2023);
+}
+
+.call-video-tile {
+  border: 1px solid var(--glass-border-strong, rgba(255, 255, 255, 0.22));
+  background: var(--surface-modal, #181c3a);
+  box-shadow: var(--window-shadow, 0 12px 30px rgba(3, 5, 16, 0.35));
+}
+
+.call-video--remote {
+  object-fit: contain;
+  background: var(--call-stage);
+}
+
+.call-video--local-main {
+  object-fit: cover;
+  background: var(--call-stage);
+}
+
+.call-video--screen-main {
+  object-fit: contain;
+  background: var(--call-stage);
+}
+
+.call-video-label {
+  position: absolute;
+  left: 0.5rem;
+  bottom: 0.5rem;
+  z-index: 1;
+  max-width: calc(100% - 3.5rem);
+  overflow: hidden;
+  padding: 0.2rem 0.45rem;
+  border-radius: 999px;
+  color: var(--call-foreground);
+  background: var(--glass-card, #1e2023);
+  border: 1px solid var(--glass-border);
+  font-size: 0.65rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.call-video-label--main {
+  left: 1rem;
+  bottom: 1rem;
+  font-size: 0.75rem;
+}
+
+.call-remote-participant-strip {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 15;
+  display: flex;
+  max-width: calc(100% - 1.5rem);
+  gap: 0.5rem;
+  overflow-x: auto;
+}
+
+.call-remote-participant-tile {
+  position: relative;
+  display: flex;
+  width: clamp(5rem, 18vw, 8rem);
+  aspect-ratio: 4 / 3;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: 0.85rem;
+  background: var(--glass-card);
+}
+
+.call-remote-participant-tile video {
+  width: 100%;
+  height: 100%;
+}
+
+.call-remote-participant-tile span {
+  position: absolute;
+  right: 0.35rem;
+  bottom: 0.35rem;
+  left: 0.35rem;
+  overflow: hidden;
+  color: var(--call-foreground);
+  font-size: 0.65rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.call-control-bar {
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.call-main-control {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.call-secondary-control {
+  width: 2.875rem;
+  height: 2.875rem;
+  flex: 0 0 auto;
+  touch-action: manipulation;
+}
+
+.call-end-control {
+  width: 4rem;
+  height: 3.5rem;
+}
+
+.call-tile-control {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.call-avatar-image,
+.call-avatar-fallback {
+  border: 1px solid var(--glass-border-strong, rgba(255, 255, 255, 0.22));
+  box-shadow: var(--card-shadow, 0 10px 30px rgba(4, 6, 20, 0.28));
+}
+
+.call-avatar-fallback {
+  background: var(--gc-accent, #8ab4f8);
+  color: var(--gc-on-accent, #fff);
+}
+
+.call-avatar-online-indicator {
+  border-color: var(--glass-window, #12142b);
+}
+
+.call-danger-button {
+  color: #fff;
+  background: var(--call-danger);
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.call-danger-button:hover {
+  filter: brightness(0.92);
+}
+
+.call-accept-button {
+  color: #fff;
+  background: var(--call-positive);
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.call-accept-button:hover {
+  filter: brightness(0.92);
+}
+
+.call-quality--excellent {
+  color: var(--call-positive);
+}
+
+.call-quality--good {
+  color: var(--call-accent);
+}
+
+.call-quality--poor {
+  color: var(--call-warning);
+}
+
+.call-quality--disconnected {
+  color: var(--call-warning);
+}
+
+.call-alert-warning {
+  color: var(--call-warning);
+  background: color-mix(in srgb, var(--call-warning) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--call-warning) 34%, transparent);
+}
+
+.ring-pulse {
+  animation: call-ring-pulse 1.8s ease-out infinite;
+}
+
+@keyframes call-ring-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--call-accent) 42%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 18px color-mix(in srgb, var(--call-accent) 0%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--call-accent) 0%, transparent);
+  }
+}
+
+.call-audio-layout {
+  position: relative;
+  display: flex;
+  width: min(100%, 34rem);
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1rem, 5vh, 3rem) 0;
+}
+
+.call-audio-stage {
+  width: min(100%, 42rem);
+  margin-right: auto;
+  margin-left: auto;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-conversation, #111315);
+}
+
+.call-audio-footer {
+  z-index: 20;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.65rem, 2vh, 1rem);
+  padding-bottom: max(0.25rem, env(safe-area-inset-bottom));
+}
+
+.call-audio-wallpaper {
+  position: absolute;
+  inset: -1.5rem;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 34%, color-mix(in srgb, var(--call-accent) 18%, transparent), transparent 58%),
+    radial-gradient(ellipse at 50% 82%, color-mix(in srgb, var(--call-foreground) 7%, transparent), transparent 62%);
+  filter: blur(1rem);
+}
+
+.call-audio-identity,
+.call-audio-controls,
+.call-audio-bottom-controls {
+  position: relative;
+  z-index: 1;
+}
+
+.call-audio-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  text-align: center;
+}
+
+.call-audio-participants {
+  display: grid;
+  width: min(100%, 30rem);
+  grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
+  align-items: start;
+  justify-items: center;
+  gap: clamp(0.75rem, 3vw, 1.5rem);
+}
+
+.call-audio-participant {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  overflow: hidden;
+}
+
+.call-audio-participant > span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.call-audio-controls {
+  display: grid;
+  width: min(100%, 25rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.5rem, 2vw, 1rem);
+}
+
+.call-audio-action {
+  display: flex;
+  min-width: 0;
+  min-height: clamp(5.25rem, 12vh, 6.25rem);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: 1.25rem;
+  padding: 0.65rem 0.35rem;
+  color: var(--call-foreground);
+  background: color-mix(in srgb, var(--glass-card) 86%, transparent);
+  border: 1px solid var(--glass-border);
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.call-audio-action:hover {
+  background: var(--call-control-hover);
+}
+
+.call-audio-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.call-audio-action[aria-pressed="true"] {
+  background: var(--call-control-active);
+  border-color: var(--glass-border-strong);
+}
+
+.call-audio-action--muted[aria-pressed="true"] {
+  color: var(--call-danger);
+  background: color-mix(in srgb, var(--call-danger) 16%, transparent);
+  border-color: color-mix(in srgb, var(--call-danger) 34%, transparent);
+}
+
+.call-audio-action:focus-visible,
+.call-audio-bottom-control:focus-visible {
+  outline: 2px solid var(--call-accent);
+  outline-offset: 3px;
+}
+
+.call-audio-action-label {
+  overflow: hidden;
+  max-width: 100%;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.call-audio-bottom-controls {
+  display: flex;
+  width: min(100%, 25rem);
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.call-audio-bottom-control {
+  display: inline-flex;
+  width: 3.75rem;
+  height: 3.75rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--glass-border);
+  border-radius: 9999px;
+  color: var(--call-foreground);
+  background: color-mix(in srgb, var(--glass-card) 86%, transparent);
+}
+
+.call-audio-bottom-control:hover {
+  background: var(--call-control-hover);
+}
+
+.call-audio-popover {
+  position: absolute;
+  z-index: 30;
+  right: 0.75rem;
+  bottom: 1rem;
+  left: 0.75rem;
+  max-height: min(55vh, 25rem);
+  overflow-y: auto;
+}
+
+.call-add-person-popover {
+  position: absolute;
+  z-index: 40;
+  top: 50%;
+  left: 50%;
+  width: min(calc(100% - 1.5rem), 28rem);
+  max-height: min(68vh, 32rem);
+  overflow-y: auto;
+  transform: translate(-50%, -50%);
+}
+
+.call-contact-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 0.85rem;
+  color: var(--call-secondary);
+  background: var(--glass-input, rgba(255, 255, 255, 0.08));
+}
+
+.call-contact-search:focus-within {
+  border-color: var(--call-accent);
+  outline: 2px solid color-mix(in srgb, var(--call-accent) 24%, transparent);
+}
+
+.call-contact-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: var(--call-foreground);
+  background: transparent;
+  font-size: 0.875rem;
+}
+
+.call-contact-search input::placeholder {
+  color: var(--call-secondary);
+}
+
+.call-contact-list {
+  display: flex;
+  max-height: 16rem;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+  overflow-y: auto;
+}
+
+.call-contact-list li,
+.call-contact-person,
+.call-contact-invite {
+  display: flex;
+  align-items: center;
+}
+
+.call-contact-list li {
+  min-width: 0;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0;
+}
+
+.call-contact-person {
+  min-width: 0;
+  gap: 0.65rem;
+}
+
+.call-contact-person > span {
+  overflow: hidden;
+  color: var(--call-foreground);
+  font-size: 0.875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.call-contact-invite {
+  min-height: 2.25rem;
+  flex: 0 0 auto;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 0.75rem;
+  color: var(--call-accent);
+  background: var(--glass-input, rgba(255, 255, 255, 0.08));
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.call-contact-invite:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.call-contact-empty {
+  display: flex;
+  min-height: 4rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--call-secondary);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.call-contact-error {
+  color: var(--call-danger);
+}
+
+.call-incoming-sheet {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+
+.call-tone-error {
+  color: var(--call-warning);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.call-group-tile {
+  border: 1px solid var(--glass-border);
+  background: var(--glass-conversation, #111315);
+}
+
+.call-group-label {
+  color: var(--call-foreground);
+  background: var(--glass-card, #1e2023);
+  border: 1px solid var(--glass-border);
+}
+
+.call-group-divider {
+  border-color: var(--glass-border);
+}
+
+.call-group-hand-active {
+  color: var(--gc-on-accent, #111315);
+  background: var(--call-warning);
+}
+
+.call-group-chat-input:focus-visible {
+  outline: 2px solid var(--call-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .call-audio-stage {
+    margin-top: 0.25rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .call-audio-footer {
+    gap: 0.5rem;
+  }
+
+  .call-audio-layout {
+    width: 100%;
+    padding: 1rem 0 max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  .call-audio-controls,
+  .call-audio-bottom-controls {
+    width: min(100%, 22rem);
+  }
+
+  .call-audio-action {
+    min-height: 4.75rem;
+    border-radius: 1rem;
+  }
+
+  .call-audio-bottom-control {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring-pulse {
+    animation: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .call-overlay {
+    height: 100dvh;
+    padding: 0.5rem;
+    padding-top: max(0.5rem, env(safe-area-inset-top));
+  }
+
+  .call-overlay > header {
+    padding: 0.625rem;
+  }
+
+  .call-stage {
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .call-remote-participant-strip {
+    top: 0.5rem;
+    left: 0.5rem;
+  }
+
+  .call-control-bar {
+    gap: 0.5rem;
+    padding: 0.5rem;
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  .call-main-control {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .call-secondary-control {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .call-end-control {
+    width: 3.5rem;
+    height: 3rem;
+  }
+
+  .call-tile-control {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .call-alert-warning {
+    bottom: 0.5rem;
+    left: 0.5rem;
+    max-width: min(14rem, calc(100% - 1rem));
+  }
+}
+
+.call-meeting-overlay {
+  height: 100vh;
+  height: 100dvh;
+  gap: clamp(0.5rem, 1.2vw, 1rem);
+  padding:
+    max(0.65rem, env(safe-area-inset-top))
+    max(0.65rem, env(safe-area-inset-right))
+    max(0.65rem, env(safe-area-inset-bottom))
+    max(0.65rem, env(safe-area-inset-left));
+}
+
+.call-meeting-header,
+.call-meeting-toolbar {
+  z-index: 20;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-radius: 1.15rem;
+  background: color-mix(in srgb, var(--glass-card) 90%, transparent);
+}
+
+.call-meeting-header {
+  min-height: 3.65rem;
+  padding: 0.6rem 0.85rem;
+}
+
+.call-meeting-heading,
+.call-meeting-header-actions,
+.call-meeting-subtitle,
+.call-meeting-quality,
+.call-meeting-popover-heading,
+.call-meeting-panel-heading,
+.call-meeting-participant-row,
+.call-meeting-tile-footer,
+.call-meeting-badges {
+  display: flex;
+  align-items: center;
+}
+
+.call-meeting-heading {
+  min-width: 0;
+  gap: 0.7rem;
+}
+
+.call-meeting-mark {
+  display: grid;
+  width: 2.45rem;
+  height: 2.45rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--glass-border-strong);
+  border-radius: 0.8rem;
+  color: var(--gc-on-accent, #fff);
+  background: linear-gradient(135deg, var(--gc-accent, #7357ff), color-mix(in srgb, var(--gc-accent, #7357ff) 55%, #3b82f6));
+  font-weight: 800;
+}
+
+.call-meeting-title {
+  overflow: hidden;
+  color: var(--call-foreground);
+  font-size: 0.9rem;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.call-meeting-subtitle {
+  min-width: 0;
+  gap: 0.4rem;
+  color: var(--call-secondary);
+  font-size: 0.68rem;
+}
+
+.call-meeting-status-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--call-positive);
+}
+
+.call-meeting-status-dot--warning {
+  background: var(--call-warning);
+}
+
+.call-meeting-header-actions {
+  flex: 0 0 auto;
+  gap: 0.45rem;
+}
+
+.call-meeting-quality {
+  min-height: 2.2rem;
+  gap: 0.4rem;
+  padding: 0 0.65rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  color: var(--call-secondary);
+  background: var(--glass-input);
+  font-size: 0.7rem;
+  text-transform: capitalize;
+}
+
+.call-meeting-icon-button,
+.call-meeting-tool {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--glass-border);
+  color: var(--call-foreground);
+  background: var(--glass-input);
+  touch-action: manipulation;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.call-meeting-icon-button {
+  width: 2.45rem;
+  height: 2.45rem;
+  border-radius: 999px;
+}
+
+.call-meeting-icon-button:hover,
+.call-meeting-tool:hover:not(:disabled) {
+  background: var(--call-control-hover);
+}
+
+.call-meeting-icon-button:focus-visible,
+.call-meeting-tool:focus-visible,
+.call-meeting-layout-picker select:focus-visible,
+.call-meeting-field select:focus-visible,
+.call-meeting-chat-form textarea:focus-visible,
+.call-meeting-send-button:focus-visible {
+  outline: 2px solid var(--call-accent);
+  outline-offset: 2px;
+}
+
+.call-meeting-layout-picker select {
+  min-height: 2.35rem;
+  max-width: 7rem;
+  padding: 0 0.65rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 0.75rem;
+  color: var(--call-foreground);
+  background: var(--glass-input);
+  font-size: 0.72rem;
+}
+
+.call-meeting-body {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  gap: 0.75rem;
+}
+
+.call-meeting-stage {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  align-items: stretch;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--call-accent) 9%, transparent), transparent 58%),
+    var(--call-stage);
+}
+
+.call-meeting-grid {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  align-content: center;
+  justify-content: center;
+  gap: clamp(0.4rem, 1.1vw, 0.85rem);
+  padding: clamp(0.45rem, 1.4vw, 1rem);
+}
+
+.call-meeting-grid--count-1 {
+  grid-template-columns: minmax(0, min(100%, 70rem));
+}
+
+.call-meeting-grid--count-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.call-meeting-grid--count-3,
+.call-meeting-grid--count-4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.call-meeting-tile {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--glass-border-strong);
+  border-radius: clamp(0.75rem, 1.3vw, 1.15rem);
+  background: color-mix(in srgb, var(--glass-window) 76%, #0b0c13);
+  box-shadow: var(--card-shadow, 0 10px 24px rgba(4, 6, 20, 0.2));
+  cursor: pointer;
+  outline: none;
+}
+
+.call-meeting-tile--selected {
+  border-color: color-mix(in srgb, var(--call-accent) 68%, var(--glass-border-strong));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--call-accent) 45%, transparent), var(--card-shadow);
+}
+
+.call-meeting-tile:focus-visible {
+  outline: 2px solid var(--call-accent);
+  outline-offset: 2px;
+}
+
+.call-meeting-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--call-stage);
+}
+
+.call-meeting-video--screen {
+  object-fit: contain;
+}
+
+.call-meeting-video--self {
+  transform: scaleX(-1);
+}
+
+.call-meeting-avatar {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  color: var(--call-secondary);
+}
+
+.call-meeting-camera-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+}
+
+.call-meeting-tile-footer {
+  position: absolute;
+  right: 0.55rem;
+  bottom: 0.55rem;
+  left: 0.55rem;
+  min-width: 0;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.call-meeting-name,
+.call-meeting-status-icon {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  color: var(--call-foreground);
+  background: color-mix(in srgb, var(--glass-card) 88%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.call-meeting-name {
+  overflow: hidden;
+  min-height: 1.75rem;
+  padding: 0 0.65rem;
+  font-size: 0.7rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.call-meeting-badges {
+  flex: 0 0 auto;
+  gap: 0.3rem;
+}
+
+.call-meeting-status-icon {
+  width: 1.8rem;
+  height: 1.8rem;
+  justify-content: center;
+}
+
+.call-meeting-status-icon--hand {
+  color: var(--call-warning);
+}
+
+.call-meeting-spotlight {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  gap: 0.6rem;
+  padding: clamp(0.45rem, 1.4vw, 1rem);
+}
+
+.call-meeting-spotlight > .call-meeting-tile {
+  flex: 1 1 auto;
+  aspect-ratio: auto;
+}
+
+.call-meeting-filmstrip {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 0 0 20%;
+  flex-direction: column;
+  gap: 0.55rem;
+  overflow: auto;
+}
+
+.call-meeting-filmstrip .call-meeting-tile {
+  flex: 0 0 auto;
+  aspect-ratio: 16 / 9;
+}
+
+.call-meeting-spotlight--sidebar .call-meeting-filmstrip {
+  flex-basis: clamp(10rem, 22%, 18rem);
+}
+
+.call-meeting-spotlight--sidebar .call-meeting-filmstrip .call-meeting-tile {
+  aspect-ratio: 4 / 3;
+}
+
+.call-meeting-side-panel {
+  z-index: 25;
+  display: flex;
+  width: min(23rem, 34vw);
+  min-width: 18rem;
+  min-height: 0;
+  flex: 0 0 auto;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 1.25rem;
+}
+
+.call-meeting-panel-heading,
+.call-meeting-popover-heading {
+  min-height: 3.6rem;
+  flex: 0 0 auto;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.7rem 0.85rem;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.call-meeting-panel-heading h2,
+.call-meeting-popover-heading h2 {
+  color: var(--call-foreground);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.call-meeting-panel-heading p,
+.call-meeting-popover-heading p {
+  margin-top: 0.15rem;
+  color: var(--call-secondary);
+  font-size: 0.68rem;
+}
+
+.call-meeting-participant-list {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: 0.25rem;
+  overflow-y: auto;
+  padding: 0.55rem;
+}
+
+.call-meeting-participant-row {
+  min-width: 0;
+  gap: 0.6rem;
+  padding: 0.6rem;
+  border-radius: 0.8rem;
+  color: var(--call-foreground);
+}
+
+.call-meeting-participant-row:hover {
+  background: var(--call-control-hover);
+}
+
+.call-meeting-participant-row p {
+  font-size: 0.8rem;
+  font-weight: 550;
+}
+
+.call-meeting-participant-row span {
+  display: block;
+  overflow: hidden;
+  color: var(--call-secondary);
+  font-size: 0.67rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.call-meeting-chat-messages {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.75rem;
+  overflow-y: auto;
+  padding: 0.8rem;
+}
+
+.call-meeting-chat-message {
+  padding: 0.65rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 0.85rem;
+  background: var(--glass-input);
+}
+
+.call-meeting-chat-message > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--call-accent);
+  font-size: 0.7rem;
+}
+
+.call-meeting-chat-message time {
+  color: var(--call-secondary);
+  font-size: 0.62rem;
+}
+
+.call-meeting-chat-message p {
+  margin-top: 0.35rem;
+  overflow-wrap: anywhere;
+  color: var(--call-foreground);
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+}
+
+.call-meeting-empty {
+  margin: auto;
+  max-width: 18rem;
+  color: var(--call-secondary);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.call-meeting-chat-form {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: end;
+  gap: 0.5rem;
+  padding: 0.65rem;
+  border-top: 1px solid var(--glass-border);
+}
+
+.call-meeting-chat-form textarea,
+.call-meeting-field select,
+.call-meeting-field textarea {
+  min-width: 0;
+  border: 1px solid var(--glass-border);
+  border-radius: 0.75rem;
+  color: var(--call-foreground);
+  background: var(--glass-input);
+}
+
+.call-meeting-chat-form textarea {
+  width: 100%;
+  resize: vertical;
+  padding: 0.6rem;
+  font-size: 0.8rem;
+}
+
+.call-meeting-send-button {
+  min-height: 2.75rem;
+  flex: 0 0 auto;
+  padding: 0 0.85rem;
+  border: 1px solid color-mix(in srgb, var(--call-accent) 55%, transparent);
+  border-radius: 0.75rem;
+  color: var(--call-foreground);
+  background: color-mix(in srgb, var(--call-accent) 35%, var(--glass-card));
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.call-meeting-send-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.call-meeting-details {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0.85rem;
+}
+
+.call-meeting-details dl {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.call-meeting-details dl > div {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.75rem;
+}
+
+.call-meeting-details dt {
+  color: var(--call-secondary);
+}
+
+.call-meeting-details dd {
+  color: var(--call-foreground);
+  text-align: right;
+}
+
+.call-meeting-id {
+  max-width: 11rem;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.65rem;
+}
+
+.call-meeting-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.35rem;
+  color: var(--call-secondary);
+  font-size: 0.7rem;
+}
+
+.call-meeting-field select,
+.call-meeting-field textarea {
+  width: 100%;
+  min-height: 2.6rem;
+  padding: 0.55rem 0.65rem;
+}
+
+.call-meeting-field select option {
+  color: var(--call-foreground);
+  background: var(--surface-modal, #1e2023);
+}
+
+.call-meeting-field textarea {
+  resize: vertical;
+}
+
+.call-meeting-notes {
+  margin-top: 1rem;
+}
+
+.call-meeting-popover {
+  position: absolute;
+  z-index: 35;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  width: min(21rem, calc(100% - 1.5rem));
+  max-height: calc(100% - 1.5rem);
+  flex-direction: column;
+  gap: 0.7rem;
+  overflow-y: auto;
+  padding: 0.75rem;
+  border-radius: 1rem;
+}
+
+.call-meeting-popover-heading {
+  margin: -0.75rem -0.75rem 0;
+}
+
+.call-meeting-invite {
+  top: 50%;
+  right: auto;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.call-meeting-field select {
+  color-scheme: inherit;
+}
+
+.call-meeting-hint {
+  color: var(--call-secondary);
+  font-size: 0.7rem;
+  line-height: 1.45;
+}
+
+.call-meeting-menu-item {
+  display: flex;
+  min-height: 2.65rem;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0 0.65rem;
+  border-radius: 0.7rem;
+  color: var(--call-foreground);
+  background: transparent;
+  font-size: 0.75rem;
+  text-align: left;
+}
+
+.call-meeting-menu-item:hover:not(:disabled) {
+  background: var(--call-control-hover);
+}
+
+.call-meeting-menu-item:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.call-meeting-reaction-picker {
+  position: absolute;
+  z-index: 45;
+  bottom: calc(5.1rem + env(safe-area-inset-bottom));
+  left: 50%;
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.5rem;
+  border-radius: 999px;
+  transform: translateX(-50%);
+}
+
+.call-meeting-reaction-picker button {
+  display: grid;
+  width: 2.7rem;
+  height: 2.7rem;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 1.3rem;
+}
+
+.call-meeting-reaction-picker button:hover {
+  background: var(--call-control-hover);
+}
+
+.call-meeting-reaction-floating {
+  position: absolute;
+  z-index: 30;
+  top: 22%;
+  left: 50%;
+  display: grid;
+  width: 4.5rem;
+  height: 4.5rem;
+  place-items: center;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--glass-card) 86%, transparent);
+  font-size: 2.3rem;
+  pointer-events: none;
+  animation: meeting-reaction-pop 2.2s ease-out both;
+}
+
+.call-meeting-toolbar {
+  z-index: 20;
+  min-height: 4rem;
+  justify-content: center;
+  gap: clamp(0.4rem, 1.7vw, 1.5rem);
+  padding: 0.55rem clamp(0.6rem, 1.5vw, 1.25rem);
+  padding-bottom: max(0.55rem, env(safe-area-inset-bottom));
+  border-radius: 1.2rem;
+}
+
+.call-meeting-toolbar-cluster {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.3rem, 0.7vw, 0.55rem);
+}
+
+.call-meeting-toolbar .call-audio-controls {
+  display: flex;
+  width: auto;
+  grid-template-columns: none;
+}
+
+.call-meeting-tool {
+  position: relative;
+  width: clamp(2.65rem, 4vw, 3.15rem);
+  height: clamp(2.65rem, 4vw, 3.15rem);
+  border-radius: 50%;
+}
+
+.call-meeting-tool span:not(.call-meeting-tool-plus):not(.call-meeting-add-member-label) {
+  position: absolute;
+  right: -0.18rem;
+  bottom: -0.18rem;
+  display: grid;
+  min-width: 1.05rem;
+  height: 1.05rem;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--call-foreground);
+  background: color-mix(in srgb, var(--call-accent) 65%, var(--glass-card));
+  font-size: 0.57rem;
+}
+
+.call-meeting-tool:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.call-meeting-primary {
+  width: clamp(3rem, 4.6vw, 3.55rem);
+  height: clamp(3rem, 4.6vw, 3.55rem);
+}
+
+.call-meeting-tool--muted {
+  color: var(--call-danger);
+  background: color-mix(in srgb, var(--call-danger) 18%, var(--glass-card));
+  border-color: color-mix(in srgb, var(--call-danger) 40%, var(--glass-border));
+}
+
+.call-meeting-tool--active {
+  color: var(--call-accent);
+  background: color-mix(in srgb, var(--call-accent) 18%, var(--glass-card));
+  border-color: color-mix(in srgb, var(--call-accent) 45%, var(--glass-border));
+}
+
+.call-meeting-leave {
+  color: #fff;
+  background: var(--call-danger);
+  border-color: var(--call-danger);
+}
+
+.call-meeting-leave:hover {
+  filter: brightness(0.92);
+}
+
+.call-meeting-tool-plus {
+  position: absolute;
+  right: 0.05rem;
+  bottom: 0.05rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.call-meeting-add-member-label {
+  display: none;
+}
+
+.call-meeting-error,
+.call-meeting-hold-state {
+  position: absolute;
+  z-index: 30;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  display: flex;
+  max-width: min(25rem, calc(100% - 1.5rem));
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--call-warning) 45%, transparent);
+  border-radius: 0.75rem;
+  color: var(--call-warning);
+  background: color-mix(in srgb, var(--glass-card) 90%, transparent);
+  font-size: 0.7rem;
+}
+
+.call-meeting-hold-state {
+  top: 0.75rem;
+  right: auto;
+  bottom: auto;
+  left: 50%;
+  width: max-content;
+  justify-content: center;
+  transform: translateX(-50%);
+}
+
+@keyframes meeting-reaction-pop {
+  0% { opacity: 0; transform: translate(-50%, 0.6rem) scale(0.7); }
+  12% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  78% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -1.5rem) scale(0.92); }
+}
+
+@media (max-width: 760px) {
+  .call-meeting-body--panel-open {
+    overflow: visible;
+  }
+
+  .call-meeting-side-panel {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    min-width: 0;
+    max-height: min(68%, 34rem);
+    min-height: min(16rem, 45%);
+    border-radius: 1.15rem;
+    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.4);
+  }
+
+  .call-meeting-grid--count-2 {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+
+  .call-meeting-grid--count-3,
+  .call-meeting-grid--count-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .call-meeting-spotlight--sidebar .call-meeting-filmstrip,
+  .call-meeting-spotlight--spotlight .call-meeting-filmstrip {
+    flex-basis: clamp(5rem, 21vw, 8rem);
+  }
+
+  .call-meeting-spotlight--sidebar .call-meeting-filmstrip .call-meeting-tile {
+    aspect-ratio: 1 / 1;
+  }
+
+  .call-meeting-toolbar {
+    gap: 0.35rem;
+  }
+
+  .call-meeting-toolbar-cluster {
+    gap: 0.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .call-meeting-overlay {
+    gap: 0.45rem;
+    padding:
+      max(0.4rem, env(safe-area-inset-top))
+      max(0.4rem, env(safe-area-inset-right))
+      max(0.4rem, env(safe-area-inset-bottom))
+      max(0.4rem, env(safe-area-inset-left));
+  }
+
+  .call-meeting-header {
+    min-height: 3.2rem;
+    gap: 0.35rem;
+    padding: 0.4rem 0.5rem;
+  }
+
+  .call-meeting-mark {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.65rem;
+    font-size: 0.8rem;
+  }
+
+  .call-meeting-title {
+    max-width: 36vw;
+    font-size: 0.75rem;
+  }
+
+  .call-meeting-subtitle {
+    gap: 0.25rem;
+    font-size: 0.59rem;
+  }
+
+  .call-meeting-quality {
+    width: 2.25rem;
+    min-height: 2.15rem;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .call-meeting-layout-picker select {
+    max-width: 4.5rem;
+    padding-right: 0.3rem;
+    padding-left: 0.3rem;
+    font-size: 0.62rem;
+  }
+
+  .call-meeting-quality span {
+    display: none;
+  }
+
+  .call-meeting-icon-button {
+    width: 2.15rem;
+    height: 2.15rem;
+  }
+
+  .call-meeting-grid {
+    gap: 0.35rem;
+    padding: 0.35rem;
+  }
+
+  .call-meeting-grid--count-2 {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+
+  .call-meeting-grid--count-3,
+  .call-meeting-grid--count-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .call-meeting-tile {
+    border-radius: 0.75rem;
+  }
+
+  .call-meeting-tile-footer {
+    right: 0.3rem;
+    bottom: 0.3rem;
+    left: 0.3rem;
+    gap: 0.25rem;
+  }
+
+  .call-meeting-name {
+    min-height: 1.55rem;
+    padding: 0 0.45rem;
+    font-size: 0.62rem;
+  }
+
+  .call-meeting-status-icon {
+    width: 1.55rem;
+    height: 1.55rem;
+  }
+
+  .call-meeting-toolbar {
+    min-height: 3.6rem;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0.3rem;
+    padding: 0.4rem;
+    padding-bottom: max(0.4rem, env(safe-area-inset-bottom));
+    border-radius: 1rem;
+  }
+
+  .call-meeting-toolbar-cluster {
+    width: 100%;
+    gap: 0.24rem;
+  }
+
+  .call-meeting-tool {
+    width: 2.55rem;
+    height: 2.55rem;
+  }
+
+  .call-meeting-toolbar .call-meeting-tool.call-meeting-add-member {
+    width: auto;
+    min-width: max-content;
+    gap: 0.3rem;
+    padding: 0 0.55rem;
+    border-radius: 999px;
+  }
+
+  .call-meeting-add-member-label {
+    display: inline;
+    font-size: 0.63rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .call-meeting-add-member .call-meeting-tool-plus {
+    display: none;
+  }
+
+  .call-meeting-primary-tools {
+    order: 0;
+  }
+
+  .call-meeting-toolbar-cluster:first-child {
+    order: 1;
+  }
+
+  .call-meeting-toolbar-cluster:last-child {
+    order: 2;
+  }
+
+  .call-meeting-primary {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .call-meeting-side-panel {
+    max-height: min(70%, 32rem);
+  }
+
+  .call-meeting-reaction-picker {
+    bottom: calc(4.4rem + env(safe-area-inset-bottom));
+    max-width: calc(100% - 1rem);
+  }
+}
+
+@media (max-width: 370px) {
+  .call-meeting-header-actions {
+    gap: 0.25rem;
+  }
+
+  .call-meeting-toolbar {
+    justify-content: space-between;
+  }
+
+  .call-meeting-toolbar-cluster {
+    gap: 0.15rem;
+  }
+
+  .call-meeting-tool {
+    width: 2.35rem;
+    height: 2.35rem;
+  }
+
+  .call-meeting-primary {
+    width: 2.55rem;
+    height: 2.55rem;
+  }
+}
+
+@media (orientation: portrait) and (max-width: 760px) {
+  .call-meeting-spotlight,
+  .call-meeting-spotlight--sidebar {
+    flex-direction: column;
+  }
+
+  .call-meeting-spotlight > .call-meeting-tile {
+    min-height: 0;
+  }
+
+  .call-meeting-filmstrip {
+    min-height: 0;
+    flex: 0 0 clamp(4.6rem, 15dvh, 8rem);
+    flex-direction: row;
+  }
+
+  .call-meeting-filmstrip .call-meeting-tile,
+  .call-meeting-spotlight--sidebar .call-meeting-filmstrip .call-meeting-tile {
+    width: auto;
+    height: 100%;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (orientation: landscape) and (max-width: 760px) {
+  .call-meeting-grid--count-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .call-meeting-spotlight,
+  .call-meeting-spotlight--sidebar {
+    flex-direction: row;
+  }
+
+  .call-meeting-filmstrip {
+    flex: 0 0 clamp(5.5rem, 19vw, 8rem);
+    flex-direction: column;
+  }
+
+  .call-meeting-toolbar {
+    width: max-content;
+    max-width: 100%;
+    align-self: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .call-meeting-reaction-floating {
+    animation: none;
+  }
+
+  .call-meeting-tool,
+  .call-meeting-icon-button {
+    transition: none;
+  }
+}

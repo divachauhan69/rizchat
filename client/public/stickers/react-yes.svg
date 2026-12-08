@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120" fill="none">
+    <defs><linearGradient id="r1" x1="0" y1="0" x2="180" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#30D158"/><stop offset="1" stop-color="#124559"/></linearGradient></defs>
+    <rect x="8" y="14" width="164" height="92" rx="28" fill="url(#r1)" stroke="#EFF6E0" stroke-opacity=".4" stroke-width="3"/>
+    <text x="90" y="74" text-anchor="middle" fill="#EFF6E0" font-family="Poppins, Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="2">YES!</text>
+  </svg>
